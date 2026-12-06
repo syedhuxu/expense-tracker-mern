@@ -1,0 +1,49 @@
+//--EXPENSE-TRACKER NEW LEARNINGS--
+---> app.js <---
+1.app.use(
+  cors({
+    origin: process.env.FRONTEND_URI, //a
+    credentials: true, //b
+  }),
+); 
+-->a: It tells the browser to trust and accept API requests coming specifically from your frontend URL (usually a Vite/React app), preventing CORS errors.
+-->b:allows the frontend and backend to send and receive sensitive authentication data—such as cookies, session IDs, or authorization headers—across those two different ports.
+
+---> /src/models/user.model.js <---
+1. mongoose.Schema({},timestamps:true);
+--> timestamps are written after the object brakets
+
+---> /src/models/expense.model.js <---
+1.date: { type: Date, default: Date.now },
+--> it sets the date attribue ,Date.now gets the currernt date.
+2. author: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "users",
+    required: true,
+  },
+  -->here we tell the server that who actually created an expense author is the attribue name,  type:mongoose.Schema.Types.ObjectId tells that it is a mongoose ObjectId,
+  ref:users gives the reference of users Schema
+  
+---> /src/routes/authRoutes.js <---
+1.bcrypt.hash(pass,12); is used to hash passwords(use it with await)
+2.  const token = jwt.sign(
+    {
+      id: user._id,
+      email: user.email,
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" },
+  );
+Syntex of creating jwt token 
+3.bcrypt.compare()is used to compare hashedPasswords
+4.  res.clearCookie("jwt_token");it is used to clear the token present in the cookie (when user logs out)
+
+---> /src/routes/expenseRoutes.js <---
+1.expenseRouter.post("/setExpense", authMiddleware, async (req, res) => {}) Syntex of properly using a middlware
+2.  const expenses = await expenseModel.find({ author: id }); .find({ author: id }): Tells the database to search through every expense saved in the system, and filter only the ones where the author field matches the logged-in user's id. (Without { author: id }, it would return everyone's private expenses!)
+3. if (expense.author.toString() !== req.user.id) {
+    return res.status(403).json({
+      message: "You are not authorized to delete this expense",
+    });
+}
+by using this we prevented user 'a' deleting user 'b's expesnes
