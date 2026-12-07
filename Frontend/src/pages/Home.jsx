@@ -36,7 +36,7 @@ const Home = () => {
     setErrorMsg("");
     try {
       const res = await api.post(
-        "/expenses/setExpense",
+        "/api/expenses/setExpense",
         {
           title,
           amount,
@@ -55,7 +55,7 @@ const Home = () => {
 
   const handleDeleteExpense = async (id) => {
     try {
-      await api.delete(`/expenses/deleteExpense/${id}`, {
+      await api.delete(`/api/expenses/deleteExpense/${id}`, {
         withCredentials: true,
       });
       setExpenses((prevExpenses) =>
@@ -71,7 +71,7 @@ const Home = () => {
 
     async function fetchExpenses() {
       try {
-        const res = await api.get("/expenses/getExpenses", {
+        const res = await api.get("/api/expenses/getExpenses", {
           withCredentials: true,
         });
 
