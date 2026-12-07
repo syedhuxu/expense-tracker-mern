@@ -71,9 +71,16 @@ const Home = () => {
 
     async function fetchExpenses() {
       try {
-        const res = await api.get("/expenses/getExpenses");
+        const res = await api.get("/expenses/getExpenses", {
+          withCredentials: true,
+        });
+
+        console.log("Expenses API response:", res.data);
+
+        const fetchedExpenses = res.data?.expenses;
+
         if (!ignore) {
-          setExpenses(res.data.expenses);
+          setExpenses(Array.isArray(fetchedExpenses) ? fetchedExpenses : []);
         }
       } catch (error) {
         console.error("Failed to fetch expenses:", error);
@@ -81,6 +88,7 @@ const Home = () => {
     }
 
     fetchExpenses();
+
     return () => {
       ignore = true;
     };
