@@ -29,7 +29,11 @@ function LoginRegister() {
 
     try {
       setIsRegisterLoading(true);
-      const res = await api.post("/auth/register", { name, email, password });
+      const res = await api.post("/api/auth/register", {
+        name,
+        email,
+        password,
+      });
       setName("");
       setEmail("");
       setPassword("");
@@ -59,7 +63,7 @@ function LoginRegister() {
     setLoginError("");
     try {
       setIsLoginLoading(true);
-      const res = await api.post("/auth/login", {
+      const res = await api.post("/api/auth/login", {
         email: loginEmail,
         password: loginPassword,
       });
