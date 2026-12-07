@@ -32,8 +32,11 @@ authRouter.post("/register", async (req, res) => {
     { expiresIn: "1d" },
   );
 
-  res.cookie("jwt_token", token);
-
+  res.cookie("jwt_token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
   res.status(201).json({
     message: "User Created",
     user,
@@ -68,8 +71,11 @@ authRouter.post("/login", async (req, res) => {
     process.env.JWT_SECRET,
     { expiresIn: "1d" },
   );
-  res.cookie("jwt_token", token);
-
+  res.cookie("jwt_token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
   res.status(200).json({
     message: "User Logged In",
     user,
